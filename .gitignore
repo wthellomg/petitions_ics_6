@@ -1,0 +1,21 @@
+# Python / Flask
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+instance/
+.env
+.venv/
+*.db
+
+# Flask-Migrate cache
+migrations/__pycache__/
+migrations/versions/__pycache__/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>{{ petition.title }}</h1>
+
+    <p>
+        <strong>Status:</strong>
+        {% if petition.status == "open" %}
+            <span class="badge badge-open">Open</span>
+        {% else %}
+            <span class="badge badge-closed">Closed</span>
+        {% endif %}
+    </p>
+
+    <p><strong>Created:</strong> {{ petition.created_at }}</p>
+    <p><strong>Signatures:</strong> {{ petition.signatures_count }}</p>
+
+    {% if petition.creator %}
+        <p><strong>Created by:</strong> {{ petition.creator.username }}
+            {% if petition.creator.profile %}
+                — <em>{{ petition.creator.profile.bio or "" }}</em>
+            {% endif %}
+        </p>
+    {% endif %}
+
+    <p>
+        <strong>Tags:</strong>
+        {% if petition.tags %}
+            {% for t in petition.tags %}
+                <span class="tag">{{ t.name }}</span>
+            {% endfor %}
+        {% else %}
+            <em>no tags</em>
+        {% endif %}
+    </p>
+
+    <hr>
+    <p>{{ petition.text }}</p>
+
+    {% if current_user.is_authenticated %}
+        {% if petition.status != "open" %}
+            <p><strong>This petition is closed. Signing disabled.</strong></p>
+        {% else %}
+            {% if already_signed %}
+                <p><strong>You have already signed this petition.</strong></p>
+            {% else %}
+                <h2>Sign this petition</h2>
+                <form method="post" action="{{ url_for('main.petition_sign', pid=petition.id) }}">
+                    {{ form.hidden_tag() }}
+                    {{ form.comment.label }} {{ form.comment() }}
+                    {{ form.submit() }}
+                </form>
+            {% endif %}
+        {% endif %}
+
+        {% if current_user.is_admin %}
+            <p style="margin-top:16px;">
+                <a href="{{ url_for('main.petition_edit', pid=petition.id) }}">Edit</a>
+            </p>
+            <form method="post" action="{{ url_for('main.petition_delete', pid=petition.id) }}">
+                <button type="submit">Delete</button>
+            </form>
+        {% endif %}
+    {% else %}
+        <p><em>Please <a href="{{ url_for('main.login') }}">log in</a> to sign this petition.</em></p>
+    {% endif %}
+
+    <p style="margin-top:16px;"><a href="{{ url_for('main.index') }}">← Back</a></p>
+{% endblock %}

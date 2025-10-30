@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Petitions</h1>
+
+    {% if request.args.get('mine') and current_user.is_authenticated %}
+        <p>Showing petitions created by you.</p>
+    {% endif %}
+
+    <ul>
+        {% for p in petitions %}
+            <li>
+                <a href="{{ url_for('main.petition_detail', pid=p.id) }}">{{ p.title }}</a>
+                — <em>Status: {{ p.status }}</em>
+                — {{ p.created_at }}
+                ({{ p.signatures_count }} signatures)
+                {% if p.tags %}
+                    —
+                    {% for t in p.tags %}
+                        <span class="tag">{{ t.name }}</span>
+                    {% endfor %}
+                {% endif %}
+            </li>
+        {% else %}
+            <li>No petitions yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

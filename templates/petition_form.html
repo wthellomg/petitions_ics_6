@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>{{ title }}</h1>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.title.label }}<br>
+            {{ form.title() }}
+        </p>
+        <p>
+            {{ form.text.label }}<br>
+            {{ form.text() }}
+        </p>
+        {% if form.status is defined %}
+            <p>
+                {{ form.status.label }}<br>
+                {{ form.status() }}
+            </p>
+        {% endif %}
+        {% if form.tags is defined %}
+            <p>
+                {{ form.tags.label }}<br>
+                {{ form.tags(size=40) }}
+                <small>(comma-separated)</small>
+            </p>
+        {% endif %}
+        <p>{{ form.submit() }}</p>
+    </form>
+{% endblock %}
